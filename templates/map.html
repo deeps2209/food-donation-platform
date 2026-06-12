@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NGO Map</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <!-- Routing (optional if using routes) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+
+    <style>
+        body {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div style="display:flex;">
+
+    <!-- Sidebar -->
+    <div id="sidebar" style="width:300px; height:100vh; overflow:auto; background:#f4f4f4; padding:10px;">
+        <h3>🏢 NGOs</h3>
+        <ul id="ngoList"></ul>
+    </div>
+
+    <!-- Map -->
+    <div id="map" style="flex:1; height:100vh;"></div>
+
+</div>
+
+<!-- JS Libraries -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+<script>
+    // 1. Create map
+    var map = L.map('map').setView([12.9, 77.6], 10);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19
+    }).addTo(map);
+
+    // 2. Load NGOs
+    fetch("/api/ngos")
+    .then(res => res.json())
+    .then(data => {
+
+        let list = document.getElementById("ngoList");
+
+        data.forEach(n => {
+
+            // Marker
+            L.marker([n.lat, n.lng])
+            .addTo(map)
+            .bindPopup(
+                "🏢 NGO: " + n.name +
+                "<br>📍 Location: " + n.location
+            );
+
+            // Sidebar list
+            let li = document.createElement("li");
+            li.innerHTML = "<b>" + n.name + "</b><br>" + n.location + "<hr>";
+            list.appendChild(li);
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

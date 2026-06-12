@@ -1,0 +1,29 @@
+<nav class="navbar navbar-dark bg-dark px-3">
+
+    <a class="navbar-brand" href="/">FoodDonate</a>
+
+    <div class="ms-auto">
+
+        {% if session.get('role') == 'donor' %}
+            <a href="/donor" class="btn btn-light btn-sm">Dashboard</a>
+
+        {% elif session.get('role') == 'ngo' %}
+            <a href="/ngo" class="btn btn-light btn-sm">Dashboard</a>
+
+        {% elif session.get('role') == 'volunteer' %}
+            <a href="/volunteer" class="btn btn-light btn-sm">Dashboard</a>
+
+        {% elif session.get('role') == 'admin' %}
+            <a href="/admin" class="btn btn-light btn-sm">Dashboard</a>
+
+        {% endif %}
+
+        {% if session.get('role') %}
+            <a href="/logout" class="btn btn-danger btn-sm ms-2">Logout</a>
+        {% else %}
+            <a href="/login" class="btn btn-success btn-sm ms-2">Login</a>
+        {% endif %}
+
+    </div>
+
+</nav>
